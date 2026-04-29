@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Card Clustering System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <div class="background-orb orb-one"></div>
+        <div class="background-orb orb-two"></div>
+
+        <main class="container">
+            <section class="hero">
+                <div class="hero-badge">Machine Learning for Banking Analytics</div>
+                <h1>Credit Card Clustering System</h1>
+                <p class="hero-text">
+                    Анализ клиентов банка с помощью машинного обучения (Unsupervised Learning)
+                </p>
+            </section>
+
+            <section class="info-strip">
+                <div class="glass-card explanation-card">
+                    <h2>Что такое Unsupervised Learning?</h2>
+                    <p>
+                        Это подход машинного обучения, при котором алгоритм сам ищет закономерности
+                        в данных без готовых правильных ответов. В нашем проекте модель группирует
+                        клиентов по их финансовому поведению и помогает понять, какие типы пользователей
+                        есть в базе банка.
+                    </p>
+                </div>
+            </section>
+
+            <section class="workspace-grid">
+                <div class="glass-card form-card">
+                    <div class="section-head">
+                        <span class="section-kicker">Input Profile</span>
+                        <h2>Данные клиента</h2>
+                        <p>Введите ключевые показатели кредитной карты, чтобы определить пользовательский сегмент.</p>
+                    </div>
+
+                    <form method="POST" class="cluster-form">
+                        <div class="form-grid">
+                            <label class="input-group">
+                                <span>BALANCE</span>
+                                <input type="number" step="any" name="BALANCE" value="{{ request.form.get('BALANCE', '') }}" required>
+                            </label>
+
+                            <label class="input-group">
+                                <span>PURCHASES</span>
+                                <input type="number" step="any" name="PURCHASES" value="{{ request.form.get('PURCHASES', '') }}" required>
+                            </label>
+
+                            <label class="input-group">
+                                <span>CASH_ADVANCE</span>
+                                <input type="number" step="any" name="CASH_ADVANCE" value="{{ request.form.get('CASH_ADVANCE', '') }}" required>
+                            </label>
+
+                            <label class="input-group">
+                                <span>CREDIT_LIMIT</span>
+                                <input type="number" step="any" name="CREDIT_LIMIT" value="{{ request.form.get('CREDIT_LIMIT', '') }}" required>
+                            </label>
+
+                            <label class="input-group">
+                                <span>PAYMENTS</span>
+                                <input type="number" step="any" name="PAYMENTS" value="{{ request.form.get('PAYMENTS', '') }}" required>
+                            </label>
+
+                            <label class="input-group">
+                                <span>MINIMUM_PAYMENTS</span>
+                                <input type="number" step="any" name="MINIMUM_PAYMENTS" value="{{ request.form.get('MINIMUM_PAYMENTS', '') }}" required>
+                            </label>
+
+                            <label class="input-group">
+                                <span>PURCHASES_FREQUENCY</span>
+                                <input type="number" step="any" name="PURCHASES_FREQUENCY" value="{{ request.form.get('PURCHASES_FREQUENCY', '') }}" required>
+                            </label>
+
+                            <label class="input-group">
+                                <span>PRC_FULL_PAYMENT</span>
+                                <input type="number" step="any" name="PRC_FULL_PAYMENT" value="{{ request.form.get('PRC_FULL_PAYMENT', '') }}" required>
+                            </label>
+
+                            <label class="input-group input-group-wide">
+                                <span>TENURE</span>
+                                <input type="number" step="any" name="TENURE" value="{{ request.form.get('TENURE', '') }}" required>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="submit-button">Определить сегмент</button>
+                    </form>
+
+                    {% if cluster is not none and segment %}
+                    <div class="result-box">
+                        <div class="result-label">Prediction Result</div>
+                        <p><strong>Cluster:</strong> {{ cluster }}</p>
+                        <p><strong>Segment:</strong> {{ segment }}</p>
+                    </div>
+                    {% endif %}
+
+                    {% if error %}
+                    <div class="error-box">
+                        {{ error }}
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="side-panel">
+                    <div class="glass-card chart-card">
+                        <div class="section-head">
+                            <span class="section-kicker">Cluster Map</span>
+                            <h2>Визуализация кластеров</h2>
+                            <p>График показывает распределение клиентов по признакам BALANCE и PURCHASES.</p>
+                        </div>
+                        <div class="chart-frame">
+                            <img src="{{ url_for('static', filename='clusters.png') }}" alt="Cluster visualization">
+                        </div>
+                    </div>
+
+                    <div class="glass-card features-card">
+                        <div class="section-head">
+                            <span class="section-kicker">Model Features</span>
+                            <h2>Используемые признаки</h2>
+                        </div>
+                        <ul class="feature-list">
+                            <li>BALANCE</li>
+                            <li>PURCHASES</li>
+                            <li>CASH_ADVANCE</li>
+                            <li>CREDIT_LIMIT</li>
+                            <li>PAYMENTS</li>
+                            <li>MINIMUM_PAYMENTS</li>
+                            <li>PURCHASES_FREQUENCY</li>
+                            <li>PRC_FULL_PAYMENT</li>
+                            <li>TENURE</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Автор: Kaytaliev Danuel</p>
+        </footer>
+    </div>
+</body>
+</html>
